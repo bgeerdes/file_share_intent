@@ -231,6 +231,8 @@ target 'Runner' do
   # Share Extension is name of Extension which you created which is in this case 'Share Extension'
   target 'Share Extension' do
     inherit! :search_paths
+    pod 'file_share_intent_models',
+    :path => '.symlinks/plugins/file_share_intent/ios/Models'
   end
 end
 ...
@@ -257,7 +259,7 @@ For WhatsApp-style seamless sharing without a compose dialog:
 // If you get no such module 'file_share_intent' error. 
 // Go to Build Phases of your Runner target and
 // move `Embed Foundation Extension` to the top of `Thin Binary`. 
-import file_share_intent
+import file_share_intent_models
 
 class ShareViewController: RSIBaseShareViewController {
     override func viewDidLoad() {
